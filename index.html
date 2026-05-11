@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ══ PWA ══ -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Claude $$$">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="Guia de Monetização com IA — 8 formas reais de ganhar dinheiro com Claude em 2025">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" href="./icon-512.png">
+<!-- ══ /PWA ══ -->
+<title>Ganhe Dinheiro com Claude</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --gold: #d4a017;
+    --gold-light: #f0c040;
+    --red: #c0392b;
+    --green: #1a7a4a;
+    --card-bg: #111111;
+    --border: #2a2a2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 80% 40%, rgba(212,160,23,0.08) 0%, transparent 70%),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.02) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.02) 40px);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 14vw, 160px);
+    line-height: 0.9;
+    letter-spacing: -2px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.4s;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    max-width: 520px;
+    margin-top: 30px;
+    line-height: 1.7;
+    color: #a09880;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.6s;
+  }
+
+  .hero-tag {
+    margin-top: 40px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.8s;
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    text-transform: uppercase;
+    color: #666;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 1.2s;
+  }
+
+  .scroll-hint span {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #444;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* INTRO STRIP */
+  .strip {
+    background: var(--gold);
+    padding: 16px 40px;
+    overflow: hidden;
+  }
+
+  .strip-inner {
+    display: flex;
+    gap: 60px;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+  }
+
+  .strip-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--black);
+    letter-spacing: 2px;
+    flex-shrink: 0;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 80px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1;
+    margin-bottom: 50px;
+    letter-spacing: 1px;
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    transition: height 0.4s ease;
+  }
+
+  .card:hover::before { height: 100%; }
+  .card:hover { transform: translateY(-4px); border-color: #3a3a2a; }
+
+  .card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: #1e1e1e;
+    line-height: 1;
+    margin-bottom: 16px;
+    transition: color 0.3s ease;
+  }
+
+  .card:hover .card-num { color: var(--gold); }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #888;
+  }
+
+  .card-earn {
+    margin-top: 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+  }
+
+  /* FEATURED CARD */
+  .card-featured {
+    grid-column: 1 / -1;
+    background: #0e0e08;
+    border-color: #3a3520;
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  @media (max-width: 600px) {
+    .card-featured { grid-template-columns: 1fr; }
+  }
+
+  .card-featured .card-num {
+    font-size: 80px;
+  }
+
+  /* PROMPT SHOWCASE */
+  .prompt-box {
+    background: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    border-left: 3px solid var(--gold);
+    padding: 24px 28px;
+    margin: 40px 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #aaa;
+    position: relative;
+  }
+
+  .prompt-box::before {
+    content: 'EXEMPLO DE PROMPT';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    background: var(--black);
+    padding: 0 10px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+  }
+
+  .prompt-box strong {
+    color: var(--gold-light);
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin: 60px 0;
+  }
+
+  @media (max-width: 600px) {
+    .stats-row { grid-template-columns: 1fr; }
+  }
+
+  .stat-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 36px 28px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #666;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* ROADMAP */
+  .roadmap {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .roadmap::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .roadmap-step {
+    position: relative;
+    padding: 0 0 48px 0;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .roadmap-step.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .roadmap-step::before {
+    content: '';
+    position: absolute;
+    left: -44px;
+    top: 6px;
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--gold);
+    background: var(--black);
+    transform: rotate(45deg);
+  }
+
+  .step-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .step-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  /* WARNING BOX */
+  .warning-box {
+    border: 1px solid #3a2a00;
+    background: #0e0900;
+    padding: 24px 28px;
+    margin: 40px 0;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .warning-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+
+  .warning-text {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #998866;
+  }
+
+  .warning-text strong { color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  footer .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: #444;
+    letter-spacing: 2px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">// Guia de Monetização com IA — 2025</p>
+  <h1>GANHE<br><span>DINHEIRO</span><br>COM CLAUDE</h1>
+  <p class="hero-sub">Inteligência artificial não é só ferramenta — é alavanca. Veja como transformar o Claude em uma fonte real de renda, mesmo começando do zero.</p>
+  <div class="hero-tag">
+    <span class="tag">Freelance</span>
+    <span class="tag">Produtos Digitais</span>
+    <span class="tag">Automação</span>
+    <span class="tag">Serviços</span>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Explorar</span>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-item">COPYWRITING COM IA</span>
+    <span class="strip-item">◆</span>
+    <span class="strip-item">AUTOMAÇÃO DE NEGÓCIOS</span>
+    <span class="strip-item">◆</span>
+    <span class="strip-item">PRODUTOS DIGITAIS</span>
+    <span class="strip-item">◆</span>
+    <span class="strip-item">CONSULTORIA</span>
+    <span class="strip-item">◆</span>
+    <span class="strip-item">CRIAÇÃO DE CONTEÚDO</span>
+    <span class="strip-item">◆</span>
+    <span class="strip-item">COPYWRITING COM IA</span>
+    <span class="strip-item">◆</span>
+    <span class="strip-item">AUTOMAÇÃO DE NEGÓCIOS</span>
+    <span class="strip-item">◆</span>
+    <span class="strip-item">PRODUTOS DIGITAIS</span>
+    <span class="strip-item">◆</span>
+    <span class="strip-item">CONSULTORIA</span>
+    <span class="strip-item">◆</span>
+    <span class="strip-item">CRIAÇÃO DE CONTEÚDO</span>
+    <span class="strip-item">◆</span>
+  </div>
+</div>
+
+<!-- NÚMEROS -->
+<div class="section">
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-num">10×</div>
+      <div class="stat-label">Velocidade de produção</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">R$0</div>
+      <div class="stat-label">Custo para começar</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Nichos possíveis</div>
+    </div>
+  </div>
+</div>
+
+<!-- FORMAS DE GANHAR -->
+<div class="section">
+  <p class="section-label">// 01 — Oportunidades</p>
+  <h2 class="section-title">AS 8 FORMAS<br>PRINCIPAIS</h2>
+
+  <div class="cards-grid">
+
+    <!-- Featured -->
+    <div class="card card-featured">
+      <div>
+        <div class="card-num">01</div>
+        <div class="card-icon">✍️</div>
+        <div class="card-title">Copywriting & Redação Profissional</div>
+        <div class="card-desc">A forma mais direta de monetizar. Empresas pagam caro por textos de vendas, e-mails, posts e artigos. Com o Claude, você produz em horas o que levaria dias — e entrega qualidade superior.</div>
+        <div class="card-earn">Potencial: R$500 – R$5.000/mês</div>
+      </div>
+      <div>
+        <div class="prompt-box">
+          <strong>Prompt modelo:</strong><br><br>
+          "Você é um copywriter sênior especializado em [nicho]. Escreva um e-mail de vendas para [produto], focado no benefício [X], com CTA claro. Tom: [direto/empático]. Tamanho: 200 palavras."
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-num">02</div>
+      <div class="card-icon">📦</div>
+      <div class="card-title">Produtos Digitais com IA</div>
+      <div class="card-desc">E-books, templates, planilhas, guias, roteiros. Você cria uma vez, vende infinitas vezes. Plataformas como Hotmart, Gumroad e Kiwify são seus canais.</div>
+      <div class="card-earn">Potencial: R$300 – R$8.000/mês passivo</div>
+    </div>
+
+    <div class="card">
+      <div class="card-num">03</div>
+      <div class="card-icon">🤖</div>
+      <div class="card-title">Automação para Pequenas Empresas</div>
+      <div class="card-desc">Crie fluxos com Claude API para automatizar atendimento, geração de relatórios, respostas a clientes. Cobranças mensais recorrentes.</div>
+      <div class="card-earn">Potencial: R$800 – R$4.000/cliente/mês</div>
+    </div>
+
+    <div class="card">
+      <div class="card-num">04</div>
+      <div class="card-icon">🎓</div>
+      <div class="card-title">Cursos & Mentorias sobre IA</div>
+      <div class="card-desc">Ensine outras pessoas a usar Claude para ganhar dinheiro. Gravação única, venda contínua. Ou mentorias ao vivo com grupos pequenos.</div>
+      <div class="card-earn">Potencial: R$2.000 – R$20.000/lançamento</div>
+    </div>
+
+    <div class="card">
+      <div class="card-num">05</div>
+      <div class="card-icon">📱</div>
+      <div class="card-title">Gestão de Redes Sociais com IA</div>
+      <div class="card-desc">Gere calendários completos de conteúdo, legendas, hashtags e roteiros de vídeo para clientes. Escale para múltiplos clientes ao mesmo tempo.</div>
+      <div class="card-earn">Potencial: R$600 – R$2.500/cliente/mês</div>
+    </div>
+
+    <div class="card">
+      <div class="card-num">06</div>
+      <div class="card-icon">🔍</div>
+      <div class="card-title">SEO & Marketing de Conteúdo</div>
+      <div class="card-desc">Artigos de blog otimizados, pesquisa de palavras-chave, descrições de produto. Agências e lojas virtuais pagam mensalmente por isso.</div>
+      <div class="card-earn">Potencial: R$1.000 – R$6.000/mês</div>
+    </div>
+
+    <div class="card">
+      <div class="card-num">07</div>
+      <div class="card-icon">💼</div>
+      <div class="card-title">Consultoria de Implementação de IA</div>
+      <div class="card-desc">Ajude empresas a integrar Claude nos seus processos internos. Diagnóstico, setup e treinamento de equipe. Alto valor percebido.</div>
+      <div class="card-earn">Potencial: R$3.000 – R$15.000/projeto</div>
+    </div>
+
+    <div class="card">
+      <div class="card-num">08</div>
+      <div class="card-icon">🖥️</div>
+      <div class="card-title">Desenvolvimento de Apps com Claude API</div>
+      <div class="card-desc">Crie chatbots, assistentes customizados, ferramentas SaaS. Mesmo sem saber programar, é possível usar no-code + Claude para construir soluções vendáveis.</div>
+      <div class="card-earn">Potencial: R$5.000 – R$50.000+</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- AVISO IMPORTANTE -->
+<div class="section" style="padding-top: 0;">
+  <div class="warning-box">
+    <div class="warning-icon">⚠️</div>
+    <div class="warning-text">
+      <strong>Realidade antes da fantasia:</strong> Claude é uma ferramenta poderosa, mas o dinheiro vem do seu esforço, posicionamento e consistência. Não existe fórmula mágica — existe entrega de valor real para clientes reais. Quanto mais específico for o nicho que você ataca, mais rápido você gera resultados.
+    </div>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<div class="section">
+  <p class="section-label">// 02 — Plano de Ação</p>
+  <h2 class="section-title">COMO COMEÇAR<br>DO ZERO</h2>
+
+  <div class="roadmap">
+    <div class="roadmap-step">
+      <div class="step-num">SEMANA 01</div>
+      <div class="step-title">Escolha um nicho e uma forma de monetizar</div>
+      <div class="step-desc">Não tente fazer tudo ao mesmo tempo. Escolha uma das 8 formas acima. Preferencialmente algo que você já conhece ou tem interesse genuíno — isso acelera muito.</div>
+    </div>
+
+    <div class="roadmap-step">
+      <div class="step-num">SEMANA 02</div>
+      <div class="step-title">Domine os prompts do seu nicho</div>
+      <div class="step-desc">Crie uma biblioteca de prompts específicos para o seu serviço. Teste, refine, documente. Seus prompts são seu diferencial competitivo — trate-os como ativo.</div>
+    </div>
+
+    <div class="roadmap-step">
+      <div class="step-num">SEMANA 03</div>
+      <div class="step-title">Construa 3 amostras de portfólio</div>
+      <div class="step-desc">Antes de cobrar, prove seu valor. Crie 3 exemplos de trabalho de alta qualidade usando Claude. Pode ser gratuito ou para alguém próximo — o importante é ter algo para mostrar.</div>
+    </div>
+
+    <div class="roadmap-step">
+      <div class="step-num">SEMANA 04</div>
+      <div class="step-title">Primeiro cliente ou primeiro produto</div>
+      <div class="step-desc">Workana, 99Freelas, LinkedIn, grupos do WhatsApp/Telegram do seu nicho. Ofereça preço baixo no começo para ganhar avaliações. A primeira venda muda tudo mentalmente.</div>
+    </div>
+
+    <div class="roadmap-step">
+      <div class="step-num">MÊS 02–03</div>
+      <div class="step-title">Escale com sistemas e recorrência</div>
+      <div class="step-desc">Com clientes e feedback, monte processos. Transforme projetos únicos em contratos mensais. Cada cliente recorrente é uma renda previsível. Reinvista na sua formação.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROMPT EXTRA -->
+<div class="section" style="padding-top: 0;">
+  <p class="section-label">// 03 — Prompt Poderoso</p>
+  <h2 class="section-title">PROMPT PARA<br>QUALQUER SERVIÇO</h2>
+
+  <div class="prompt-box">
+    <strong>Prompt base universal:</strong><br><br>
+    "Você é um especialista em [área/nicho] com 10 anos de experiência. Seu cliente é [tipo de empresa/pessoa]. O objetivo é [objetivo específico]. Crie [entregável] com as seguintes características: [lista]. Formato: [texto corrido / bullets / tabela]. Tom: [formal / descontraído / vendedor]. Inclua [elemento extra se necessário]."
+  </div>
+
+  <div class="prompt-box">
+    <strong>Prompt para precificação:</strong><br><br>
+    "Me ajude a precificar meu serviço de [serviço] para [cliente-alvo] no mercado brasileiro. Leve em conta: tempo médio de entrega [X horas], nível de especialização [iniciante/intermediário/avançado], concorrência, e valor percebido. Sugira 3 faixas de preço com justificativa."
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">CLAUDE × $$$</div>
+  <p>A ferramenta existe. O movimento é seu.</p>
+  <p style="color: #333;">© 2025 — GUIA DE MONETIZAÇÃO COM IA</p>
+</footer>
+
+<script>
+
+  // ── Service Worker ──
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(r => console.log('[SW] Registado:', r.scope))
+        .catch(e => console.warn('[SW] Erro:', e));
+    });
+  }
+
+  // Intersection Observer para roadmap
+  const steps = document.querySelectorAll('.roadmap-step');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  steps.forEach(step => observer.observe(step));
+
+  // Hover parallax nos cards
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * 6;
+      card.style.transform = `perspective(600px) rotateY(${x}deg) rotateX(${-y}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+</script>
+
+</body>
+</html>
